@@ -9,6 +9,7 @@ from .tmmf_currency import TmmfCurrency as TmmfCurrency
 from .tmmf_position import TmmfPosition as TmmfPosition
 from .tmmf_provider import TmmfProvider as TmmfProvider
 from .failure_reason import FailureReason as FailureReason
+from .tmmf_order_fee import TmmfOrderFee as TmmfOrderFee
 from .payout_response import PayoutResponse as PayoutResponse
 from .tmmf_order_type import TmmfOrderType as TmmfOrderType
 from .action_get_params import ActionGetParams as ActionGetParams
@@ -65,14 +66,8 @@ from .evm_user_operation_entrypoint_version import (
     EvmUserOperationEntrypointVersion as EvmUserOperationEntrypointVersion,
 )
 from .evm_user_operation_wallet_action_step import EvmUserOperationWalletActionStep as EvmUserOperationWalletActionStep
-from .wisdom_tree_settlement_received_amount import (
-    WisdomTreeSettlementReceivedAmount as WisdomTreeSettlementReceivedAmount,
-)
 from .external_transaction_wallet_action_step import (
     ExternalTransactionWalletActionStep as ExternalTransactionWalletActionStep,
-)
-from .wisdom_tree_settlement_requested_amount import (
-    WisdomTreeSettlementRequestedAmount as WisdomTreeSettlementRequestedAmount,
 )
 from .custodian_transaction_wallet_action_step import (
     CustodianTransactionWalletActionStep as CustodianTransactionWalletActionStep,
