@@ -8,7 +8,7 @@ from typing_extensions import Required, Annotated, TypedDict
 from .._utils import PropertyInfo
 from .policy_id import PolicyID
 from .policy_action import PolicyAction
-from .policy_method import PolicyMethod
+from .policy_method_param import PolicyMethodParam
 from .policy_condition_param import PolicyConditionParam
 
 __all__ = ["PolicyUpdateRuleParams"]
@@ -23,7 +23,7 @@ class PolicyUpdateRuleParams(TypedDict, total=False):
 
     conditions: Required[Iterable[PolicyConditionParam]]
 
-    method: Required[PolicyMethod]
+    method: Required[PolicyMethodParam]
     """Method the rule applies to."""
 
     name: Required[str]

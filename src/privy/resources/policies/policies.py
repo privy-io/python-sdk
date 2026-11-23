@@ -11,7 +11,6 @@ from ...types import (
     PolicyID,
     OwnerIDInput,
     PolicyAction,
-    PolicyMethod,
     WalletChainType,
     policy_list_params,
     policy_create_params,
@@ -42,12 +41,12 @@ from .condition_sets import (
 )
 from ...types.policy_id import PolicyID
 from ...types.policy_action import PolicyAction
-from ...types.policy_method import PolicyMethod
 from ...types.owner_id_input import OwnerIDInput
 from ...types.policy_list_item import PolicyListItem
 from ...types.success_response import SuccessResponse
 from ...types.owner_input_param import OwnerInputParam
 from ...types.wallet_chain_type import WalletChainType
+from ...types.policy_method_param import PolicyMethodParam
 from ...types.policy_rule_response import PolicyRuleResponse
 from ...types.policy_condition_param import PolicyConditionParam
 from ...types.policy_rule_request_body_param import PolicyRuleRequestBodyParam
@@ -197,7 +196,7 @@ class PoliciesResource(SyncAPIResource):
         *,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_authorization_signature: str | Omit = omit,
         privy_request_expiry: str | Omit = omit,
@@ -447,7 +446,7 @@ class PoliciesResource(SyncAPIResource):
         policy_id: PolicyID,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_authorization_signature: str | Omit = omit,
         privy_request_expiry: str | Omit = omit,
@@ -728,7 +727,7 @@ class AsyncPoliciesResource(AsyncAPIResource):
         *,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_authorization_signature: str | Omit = omit,
         privy_request_expiry: str | Omit = omit,
@@ -978,7 +977,7 @@ class AsyncPoliciesResource(AsyncAPIResource):
         policy_id: PolicyID,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_authorization_signature: str | Omit = omit,
         privy_request_expiry: str | Omit = omit,

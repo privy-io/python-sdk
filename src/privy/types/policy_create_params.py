@@ -7,10 +7,10 @@ from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from .._utils import PropertyInfo
 from .policy_action import PolicyAction
-from .policy_method import PolicyMethod
 from .owner_id_input import OwnerIDInput
 from .owner_input_param import OwnerInputParam
 from .wallet_chain_type import WalletChainType
+from .policy_method_param import PolicyMethodParam
 from .policy_condition_param import PolicyConditionParam
 
 __all__ = ["PolicyCreateParams", "Rule"]
@@ -53,7 +53,7 @@ class Rule(TypedDict, total=False):
 
     conditions: Required[Iterable[PolicyConditionParam]]
 
-    method: Required[PolicyMethod]
+    method: Required[PolicyMethodParam]
     """Method the rule applies to."""
 
     name: Required[str]

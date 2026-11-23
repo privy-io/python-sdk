@@ -6,20 +6,18 @@ from typing_extensions import Literal, Required, TypedDict
 
 from .condition_operator import ConditionOperator
 from .condition_value_param import ConditionValueParam
-from .tron_transaction_condition_field import TronTransactionConditionField
+from .tron_transaction_condition_field_param import TronTransactionConditionFieldParam
 
 __all__ = ["TronTransactionConditionParam"]
 
 
 class TronTransactionConditionParam(TypedDict, total=False):
-    """
-    TRON transaction fields for TransferContract and TriggerSmartContract transaction types.
-    """
+    """Policy condition evaluated against decoded TRON transaction fields."""
 
-    field: Required[TronTransactionConditionField]
+    field: Required[TronTransactionConditionFieldParam]
     """
-    Supported TRON transaction fields for TransferContract and TriggerSmartContract
-    in format "TransactionType.field_name".
+    Supported TRON transaction field paths for policy conditions, in
+    "TransactionType.field_name" format.
     """
 
     field_source: Required[Literal["tron_transaction"]]

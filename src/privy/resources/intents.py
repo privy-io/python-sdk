@@ -14,7 +14,6 @@ from ..types import (
     IntentStatus,
     OwnerIDInput,
     PolicyAction,
-    PolicyMethod,
     SparkNetwork,
     WalletActionNonce,
     intent_rpc_params,
@@ -45,13 +44,13 @@ from ..types.caip_2 import Caip2
 from ..types.amount_type import AmountType
 from ..types.intent_status import IntentStatus
 from ..types.policy_action import PolicyAction
-from ..types.policy_method import PolicyMethod
 from ..types.spark_network import SparkNetwork
 from ..types.owner_id_input import OwnerIDInput
 from ..types.intent_response import IntentResponse
 from ..types.intent_type_param import IntentTypeParam
 from ..types.owner_input_param import OwnerInputParam
 from ..types.policy_input_param import PolicyInputParam
+from ..types.policy_method_param import PolicyMethodParam
 from ..types.rpc_intent_response import RpcIntentResponse
 from ..types.wallet_action_nonce import WalletActionNonce
 from ..types.policy_condition_param import PolicyConditionParam
@@ -319,7 +318,7 @@ class IntentsResource(SyncAPIResource):
         *,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_request_expiry: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -2325,7 +2324,7 @@ class IntentsResource(SyncAPIResource):
         policy_id: str,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_request_expiry: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -2661,7 +2660,7 @@ class AsyncIntentsResource(AsyncAPIResource):
         *,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_request_expiry: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -4667,7 +4666,7 @@ class AsyncIntentsResource(AsyncAPIResource):
         policy_id: str,
         action: PolicyAction,
         conditions: Iterable[PolicyConditionParam],
-        method: PolicyMethod,
+        method: PolicyMethodParam,
         name: str,
         privy_request_expiry: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

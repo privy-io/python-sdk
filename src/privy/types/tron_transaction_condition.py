@@ -11,14 +11,12 @@ __all__ = ["TronTransactionCondition"]
 
 
 class TronTransactionCondition(BaseModel):
-    """
-    TRON transaction fields for TransferContract and TriggerSmartContract transaction types.
-    """
+    """Policy condition evaluated against decoded TRON transaction fields."""
 
     field: TronTransactionConditionField
     """
-    Supported TRON transaction fields for TransferContract and TriggerSmartContract
-    in format "TransactionType.field_name".
+    Supported TRON transaction field paths for policy conditions, in
+    "TransactionType.field_name" format.
     """
 
     field_source: Literal["tron_transaction"]

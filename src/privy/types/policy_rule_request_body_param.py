@@ -6,7 +6,7 @@ from typing import Iterable
 from typing_extensions import Required, TypedDict
 
 from .policy_action import PolicyAction
-from .policy_method import PolicyMethod
+from .policy_method_param import PolicyMethodParam
 from .policy_condition_param import PolicyConditionParam
 
 __all__ = ["PolicyRuleRequestBodyParam"]
@@ -20,7 +20,7 @@ class PolicyRuleRequestBodyParam(TypedDict, total=False):
 
     conditions: Required[Iterable[PolicyConditionParam]]
 
-    method: Required[PolicyMethod]
+    method: Required[PolicyMethodParam]
     """Method the rule applies to."""
 
     name: Required[str]
