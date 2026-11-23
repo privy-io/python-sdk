@@ -13,7 +13,7 @@ class KeyQuorumUpdateRequestBody(BaseModel):
     At least one field must be provided.
     """
 
-    authorization_threshold: Optional[float] = None
+    authorization_threshold: Optional[int] = None
     """The number of keys that must sign for an action to be valid.
 
     Must be less than or equal to total number of key quorum members.

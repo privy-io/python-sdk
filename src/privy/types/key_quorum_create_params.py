@@ -10,7 +10,7 @@ __all__ = ["KeyQuorumCreateParams"]
 
 
 class KeyQuorumCreateParams(TypedDict, total=False):
-    authorization_threshold: float
+    authorization_threshold: int
     """The number of keys that must sign for an action to be valid.
 
     Must be less than or equal to total number of key quorum members.
