@@ -352,6 +352,7 @@ from .linked_account_custom_jwt import LinkedAccountCustomJwt as LinkedAccountCu
 from .linked_account_line_oauth import LinkedAccountLineOAuth as LinkedAccountLineOAuth
 from .linked_account_type_param import LinkedAccountTypeParam as LinkedAccountTypeParam
 from .message_signing_condition import MessageSigningCondition as MessageSigningCondition
+from .payout_payment_rail_param import PayoutPaymentRailParam as PayoutPaymentRailParam
 from .policy_create_rule_params import PolicyCreateRuleParams as PolicyCreateRuleParams
 from .policy_update_rule_params import PolicyUpdateRuleParams as PolicyUpdateRuleParams
 from .rpc_sponsor_options_param import RpcSponsorOptionsParam as RpcSponsorOptionsParam
@@ -841,6 +842,9 @@ from .ethereum_sign_transaction_rpc_response import (
 )
 from .ethereum_sign_user_operation_rpc_input import (
     EthereumSignUserOperationRpcInput as EthereumSignUserOperationRpcInput,
+)
+from .external_fiat_account_clabe_data_param import (
+    ExternalFiatAccountClabeDataParam as ExternalFiatAccountClabeDataParam,
 )
 from .external_fiat_account_swift_data_param import (
     ExternalFiatAccountSwiftDataParam as ExternalFiatAccountSwiftDataParam,
