@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import httpx
 
+from ....types import KyxEnvironment
 from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
@@ -16,6 +17,7 @@ from ...._response import (
 )
 from ...._base_client import make_request_options
 from ....types.users.earn import tmmf_get_params
+from ....types.kyx_environment import KyxEnvironment
 from ....types.wallets.tmmf_user_response import TmmfUserResponse
 from ....types.wallets.tmmf_provider_param import TmmfProviderParam
 
@@ -48,6 +50,7 @@ class TmmfResource(SyncAPIResource):
         self,
         user_id: str,
         *,
+        environment: KyxEnvironment | Omit = omit,
         provider: TmmfProviderParam | Omit = omit,
         wallet_id: str | Omit = omit,
         wallets_cursor: str | Omit = omit,
@@ -65,6 +68,8 @@ class TmmfResource(SyncAPIResource):
 
         Args:
           user_id: ID of the Privy user.
+
+          environment: Provider environment. Defaults to sandbox.
 
           provider: The fund provider.
 
@@ -93,6 +98,7 @@ class TmmfResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "environment": environment,
                         "provider": provider,
                         "wallet_id": wallet_id,
                         "wallets_cursor": wallets_cursor,
@@ -131,6 +137,7 @@ class AsyncTmmfResource(AsyncAPIResource):
         self,
         user_id: str,
         *,
+        environment: KyxEnvironment | Omit = omit,
         provider: TmmfProviderParam | Omit = omit,
         wallet_id: str | Omit = omit,
         wallets_cursor: str | Omit = omit,
@@ -148,6 +155,8 @@ class AsyncTmmfResource(AsyncAPIResource):
 
         Args:
           user_id: ID of the Privy user.
+
+          environment: Provider environment. Defaults to sandbox.
 
           provider: The fund provider.
 
@@ -176,6 +185,7 @@ class AsyncTmmfResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "environment": environment,
                         "provider": provider,
                         "wallet_id": wallet_id,
                         "wallets_cursor": wallets_cursor,

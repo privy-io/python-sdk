@@ -9,6 +9,7 @@ from ..tmmf_fund import TmmfFund
 from ..tmmf_chain import TmmfChain
 from ..tmmf_currency import TmmfCurrency
 from ..tmmf_order_type import TmmfOrderType
+from ...kyx_environment import KyxEnvironment
 from ..tmmf_decimal_amount import TmmfDecimalAmount
 from ...wallet_action_nonce import WalletActionNonce
 
@@ -33,6 +34,9 @@ class TmmfDepositParams(TypedDict, total=False):
     How a tMMF order fills: `secondary` from the provider pool in minutes, or
     `primary` at the next NAV strike.
     """
+
+    environment: KyxEnvironment
+    """Provider environment (production or sandbox)."""
 
     nonce: WalletActionNonce
     """

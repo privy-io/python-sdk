@@ -6,6 +6,7 @@ from ..._models import BaseModel
 from .tmmf_fund import TmmfFund
 from .tmmf_chain import TmmfChain
 from .tmmf_provider import TmmfProvider
+from ..kyx_environment import KyxEnvironment
 from .tmmf_order_action_response import TmmfOrderActionResponse
 
 __all__ = ["TmmfPosition"]
@@ -19,6 +20,9 @@ class TmmfPosition(BaseModel):
 
     chain: TmmfChain
     """Chain the fund is held on, e.g. "ethereum_sepolia"."""
+
+    environment: KyxEnvironment
+    """Provider environment (production or sandbox)."""
 
     fund: TmmfFund
     """Fund ticker, e.g. "WTGXX". Case-insensitive."""

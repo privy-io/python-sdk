@@ -148,10 +148,12 @@ from privy.types import (
     ConditionSetItemIntentCreateRequestDetails,
     ConditionSetItemIntentDeleteRequestBody,
     ConditionSetItemIntentDeleteRequestDetails,
+    ConditionSetItemIntentPatchRequestDetails,
     ConditionSetItemIntentRequestDetails,
     ConditionSetItemIntentResponse,
     ConditionSetItemIntentUpdateRequestDetails,
     ConditionSetItemMutateIntentResponse,
+    ConditionSetItemUpdateIntentResponse,
     IntentAuthorization,
     IntentAuthorizationKeyMember,
     IntentAuthorizationKeyQuorum,
@@ -211,6 +213,7 @@ Methods:
 - <code title="post /v1/intents/{intent_id}/reject">client.intents.<a href="./src/privy/resources/intents.py">reject</a>(intent_id) -> <a href="./src/privy/types/intent_response.py">IntentResponse</a></code>
 - <code title="post /v1/intents/wallets/{wallet_id}/rpc">client.intents.<a href="./src/privy/resources/intents.py">rpc</a>(path_wallet_id, \*\*<a href="src/privy/types/intent_rpc_params.py">params</a>) -> <a href="./src/privy/types/rpc_intent_response.py">RpcIntentResponse</a></code>
 - <code title="post /v1/intents/wallets/{wallet_id}/transfer">client.intents.<a href="./src/privy/resources/intents.py">transfer</a>(wallet_id, \*\*<a href="src/privy/types/intent_transfer_params.py">params</a>) -> <a href="./src/privy/types/transfer_intent_response.py">TransferIntentResponse</a></code>
+- <code title="patch /v1/intents/condition_sets/{condition_set_id}/condition_set_items/{condition_set_item_id}">client.intents.<a href="./src/privy/resources/intents.py">update_condition_set_item</a>(condition_set_item_id, \*, condition_set_id, \*\*<a href="src/privy/types/intent_update_condition_set_item_params.py">params</a>) -> <a href="./src/privy/types/condition_set_item_update_intent_response.py">ConditionSetItemUpdateIntentResponse</a></code>
 - <code title="put /v1/intents/condition_sets/{condition_set_id}/condition_set_items">client.intents.<a href="./src/privy/resources/intents.py">update_condition_set_items</a>(condition_set_id, \*\*<a href="src/privy/types/intent_update_condition_set_items_params.py">params</a>) -> <a href="./src/privy/types/condition_set_item_mutate_intent_response.py">ConditionSetItemMutateIntentResponse</a></code>
 - <code title="patch /v1/intents/key_quorums/{key_quorum_id}">client.intents.<a href="./src/privy/resources/intents.py">update_key_quorum</a>(key_quorum_id, \*\*<a href="src/privy/types/intent_update_key_quorum_params.py">params</a>) -> <a href="./src/privy/types/key_quorum_update_intent_response.py">KeyQuorumUpdateIntentResponse</a></code>
 - <code title="patch /v1/intents/policies/{policy_id}">client.intents.<a href="./src/privy/resources/intents.py">update_policy</a>(policy_id, \*\*<a href="src/privy/types/intent_update_policy_params.py">params</a>) -> <a href="./src/privy/types/policy_update_intent_response.py">PolicyUpdateIntentResponse</a></code>
@@ -1724,6 +1727,7 @@ from privy.types import (
     KYBSubmitData,
     KYBSubmitRequestBody,
     KYBTosRequestBody,
+    KYCLinkCollect,
     KYCLinksRequestBody,
     KYCStatusListResponse,
     KYCStatusResponse,

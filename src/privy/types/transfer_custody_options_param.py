@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import TypedDict
 
 from .transfer_initiation_param import TransferInitiationParam
 
@@ -12,7 +12,7 @@ __all__ = ["TransferCustodyOptionsParam"]
 class TransferCustodyOptionsParam(TypedDict, total=False):
     """Options for a transfer from a custodial wallet."""
 
-    initiation: Required[TransferInitiationParam]
+    initiation: TransferInitiationParam
     """
     Payment initiation context for transfers sourced from wallets that require
     initiation data. Captures how the payment was initiated (channel and subchannel)

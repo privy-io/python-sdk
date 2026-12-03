@@ -24,10 +24,9 @@ class WalletUpdateRequestBody(BaseModel):
     """A human-readable label for the wallet. Set to null to clear."""
 
     external_id: Optional[str] = None
-    """A customer-provided identifier for mapping to external systems.
+    """A customer-provided identifier for mapping the wallet to an external system.
 
-    URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-    changed once set.
+    Write-once: cannot be changed once set.
     """
 
     owner: Optional[OwnerInput] = None

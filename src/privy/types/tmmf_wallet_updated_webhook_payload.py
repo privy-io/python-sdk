@@ -4,6 +4,7 @@ from typing import Optional
 from typing_extensions import Literal
 
 from .._models import BaseModel
+from .kyx_environment import KyxEnvironment
 from .wallets.tmmf_chain import TmmfChain
 from .wallets.tmmf_provider import TmmfProvider
 from .wallets.tmmf_provider_wallet_status import TmmfProviderWalletStatus
@@ -24,6 +25,9 @@ class TmmfWalletUpdatedWebhookPayload(BaseModel):
 
     created_at: int
     """Unix timestamp in milliseconds when the wallet registration was created."""
+
+    environment: KyxEnvironment
+    """Provider environment (production or sandbox)."""
 
     event_id: str
     """

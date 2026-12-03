@@ -4,12 +4,16 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
+from ...kyx_environment import KyxEnvironment
 from ...wallets.tmmf_provider_param import TmmfProviderParam
 
 __all__ = ["TmmfGetParams"]
 
 
 class TmmfGetParams(TypedDict, total=False):
+    environment: KyxEnvironment
+    """Provider environment. Defaults to sandbox."""
+
     provider: TmmfProviderParam
     """The fund provider."""
 

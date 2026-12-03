@@ -30,6 +30,7 @@ class TestTmmf:
     def test_method_get_with_all_params(self, client: PrivyAPI) -> None:
         tmmf = client.users.earn.tmmf.get(
             user_id="x",
+            environment="production",
             provider="wisdomtree",
             wallet_id="x",
             wallets_cursor="x",
@@ -90,6 +91,7 @@ class TestAsyncTmmf:
     async def test_method_get_with_all_params(self, async_client: AsyncPrivyAPI) -> None:
         tmmf = await async_client.users.earn.tmmf.get(
             user_id="x",
+            environment="production",
             provider="wisdomtree",
             wallet_id="x",
             wallets_cursor="x",

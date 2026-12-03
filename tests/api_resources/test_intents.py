@@ -23,6 +23,7 @@ from privy.types import (
     ConditionSetDeleteIntentResponse,
     ConditionSetItemDeleteIntentResponse,
     ConditionSetItemMutateIntentResponse,
+    ConditionSetItemUpdateIntentResponse,
 )
 from tests.utils import assert_matches_type
 from privy._utils import parse_datetime
@@ -3262,6 +3263,70 @@ class TestIntents:
                     "asset": "ousd",
                     "chain": "tempo",
                 },
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_condition_set_item(self, client: PrivyAPI) -> None:
+        intent = client.intents.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+        )
+        assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_condition_set_item_with_all_params(self, client: PrivyAPI) -> None:
+        intent = client.intents.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            name="x",
+            value="x",
+            privy_request_expiry="privy-request-expiry",
+        )
+        assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_update_condition_set_item(self, client: PrivyAPI) -> None:
+        response = client.intents.with_raw_response.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        intent = response.parse()
+        assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_update_condition_set_item(self, client: PrivyAPI) -> None:
+        with client.intents.with_streaming_response.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            intent = response.parse()
+            assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_update_condition_set_item(self, client: PrivyAPI) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `condition_set_id` but received ''"):
+            client.intents.with_raw_response.update_condition_set_item(
+                condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+                condition_set_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `condition_set_item_id` but received ''"):
+            client.intents.with_raw_response.update_condition_set_item(
+                condition_set_item_id="",
+                condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -6874,6 +6939,70 @@ class TestAsyncIntents:
                     "asset": "ousd",
                     "chain": "tempo",
                 },
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_condition_set_item(self, async_client: AsyncPrivyAPI) -> None:
+        intent = await async_client.intents.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+        )
+        assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_condition_set_item_with_all_params(self, async_client: AsyncPrivyAPI) -> None:
+        intent = await async_client.intents.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            name="x",
+            value="x",
+            privy_request_expiry="privy-request-expiry",
+        )
+        assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_update_condition_set_item(self, async_client: AsyncPrivyAPI) -> None:
+        response = await async_client.intents.with_raw_response.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        intent = await response.parse()
+        assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_update_condition_set_item(self, async_client: AsyncPrivyAPI) -> None:
+        async with async_client.intents.with_streaming_response.update_condition_set_item(
+            condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+            condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            intent = await response.parse()
+            assert_matches_type(ConditionSetItemUpdateIntentResponse, intent, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_update_condition_set_item(self, async_client: AsyncPrivyAPI) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `condition_set_id` but received ''"):
+            await async_client.intents.with_raw_response.update_condition_set_item(
+                condition_set_item_id="xxxxxxxxxxxxxxxxxxxxxxxx",
+                condition_set_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `condition_set_item_id` but received ''"):
+            await async_client.intents.with_raw_response.update_condition_set_item(
+                condition_set_item_id="",
+                condition_set_id="xxxxxxxxxxxxxxxxxxxxxxxx",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

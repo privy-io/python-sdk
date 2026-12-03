@@ -12,3 +12,6 @@ class TestAccountsResponse(BaseModel):
     __test__ = False
     """Response for listing test accounts for an app."""
     data: List[TestAccount]
+
+    max_test_accounts: int
+    """Maximum number of test accounts the app can create."""

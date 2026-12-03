@@ -54,10 +54,9 @@ class Wallet(TypedDict, total=False):
     """A human-readable label for the wallet."""
 
     external_id: str
-    """A customer-provided identifier for mapping to external systems.
+    """A customer-provided identifier for mapping the wallet to an external system.
 
-    URL-safe characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be
-    changed after creation.
+    Write-once: cannot be changed once set.
     """
 
     policy_ids: PolicyInputParam

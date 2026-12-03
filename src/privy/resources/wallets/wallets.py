@@ -273,9 +273,8 @@ class WalletsResource(SyncAPIResource):
 
           entity: Request body for assigning an entity to a wallet.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              after creation.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -2308,9 +2307,8 @@ class WalletsResource(SyncAPIResource):
 
           entity: Request body for assigning an entity to a wallet.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              after creation.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -2482,9 +2480,8 @@ class WalletsResource(SyncAPIResource):
 
           display_name: A human-readable label for the wallet. Set to null to clear.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              once set.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -2941,9 +2938,8 @@ class AsyncWalletsResource(AsyncAPIResource):
 
           entity: Request body for assigning an entity to a wallet.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              after creation.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -4976,9 +4972,8 @@ class AsyncWalletsResource(AsyncAPIResource):
 
           entity: Request body for assigning an entity to a wallet.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              after creation.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -5150,9 +5145,8 @@ class AsyncWalletsResource(AsyncAPIResource):
 
           display_name: A human-readable label for the wallet. Set to null to clear.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              once set.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.

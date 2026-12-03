@@ -5,6 +5,7 @@ from typing import Optional
 from ..._models import BaseModel
 from .tmmf_chain import TmmfChain
 from .tmmf_provider import TmmfProvider
+from ..kyx_environment import KyxEnvironment
 from .tmmf_provider_wallet_status import TmmfProviderWalletStatus
 
 __all__ = ["TmmfUserWalletResponse"]
@@ -18,6 +19,9 @@ class TmmfUserWalletResponse(BaseModel):
 
     chain: TmmfChain
     """Chain the fund is held on, e.g. "ethereum_sepolia"."""
+
+    environment: KyxEnvironment
+    """Provider environment (production or sandbox)."""
 
     provider: TmmfProvider
     """The fund provider."""

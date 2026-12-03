@@ -20,7 +20,8 @@ class ConditionSetItemIntentResponse(BaseIntentResponse):
     request_details: ConditionSetItemIntentRequestDetails
     """The original condition set item request.
 
-    Method is POST (add items), PUT (replace items), or DELETE (delete an item)
+    Method is POST (add items), PUT (replace items), PATCH (update an item), or
+    DELETE (delete an item)
     """
 
     action_result: Optional[BaseActionResult] = None

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from ...types import KyxProvider, KyxEnvironment
+from ...types import KyxProvider, KYCLinkCollect, KyxEnvironment
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
@@ -19,6 +19,7 @@ from ...types.users import kyc_submit_params, kyc_initiate_tos_params, kyc_initi
 from ..._base_client import make_request_options
 from ...types.kyx_provider import KyxProvider
 from ...types.kyx_environment import KyxEnvironment
+from ...types.kyc_link_collect import KYCLinkCollect
 from ...types.kyx_tos_response import KyxTosResponse
 from ...types.kyc_status_response import KYCStatusResponse
 from ...types.kyx_endorsement_name import KyxEndorsementName
@@ -91,6 +92,7 @@ class KYCResource(SyncAPIResource):
         *,
         provider: KyxProvider,
         client_agreement_id: str | Omit = omit,
+        collect: KYCLinkCollect | Omit = omit,
         email: str | Omit = omit,
         endorsements: SequenceNotStr[KyxEndorsementName] | Omit = omit,
         environment: KyxEnvironment | Omit = omit,
@@ -112,6 +114,9 @@ class KYCResource(SyncAPIResource):
           provider: KYC/KYB provider identifier.
 
           client_agreement_id: Client-side agreement ID for ToS acceptance.
+
+          collect: What a hosted KYC link collects. `incomplete_only` limits it to what the
+              provider still needs.
 
           email: Email address for the KYC session.
 
@@ -137,6 +142,7 @@ class KYCResource(SyncAPIResource):
                 {
                     "provider": provider,
                     "client_agreement_id": client_agreement_id,
+                    "collect": collect,
                     "email": email,
                     "endorsements": endorsements,
                     "environment": environment,
@@ -328,6 +334,7 @@ class AsyncKYCResource(AsyncAPIResource):
         *,
         provider: KyxProvider,
         client_agreement_id: str | Omit = omit,
+        collect: KYCLinkCollect | Omit = omit,
         email: str | Omit = omit,
         endorsements: SequenceNotStr[KyxEndorsementName] | Omit = omit,
         environment: KyxEnvironment | Omit = omit,
@@ -349,6 +356,9 @@ class AsyncKYCResource(AsyncAPIResource):
           provider: KYC/KYB provider identifier.
 
           client_agreement_id: Client-side agreement ID for ToS acceptance.
+
+          collect: What a hosted KYC link collects. `incomplete_only` limits it to what the
+              provider still needs.
 
           email: Email address for the KYC session.
 
@@ -374,6 +384,7 @@ class AsyncKYCResource(AsyncAPIResource):
                 {
                     "provider": provider,
                     "client_agreement_id": client_agreement_id,
+                    "collect": collect,
                     "email": email,
                     "endorsements": endorsements,
                     "environment": environment,

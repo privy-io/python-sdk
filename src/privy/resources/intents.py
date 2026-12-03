@@ -26,6 +26,7 @@ from ..types import (
     intent_update_key_quorum_params,
     intent_create_policy_rule_params,
     intent_update_policy_rule_params,
+    intent_update_condition_set_item_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import path_template, required_args, maybe_transform, strip_not_given, async_maybe_transform
@@ -80,6 +81,7 @@ from ..types.spark_withdraw_rpc_input_params_param import SparkWithdrawRpcInputP
 from ..types.condition_set_items_request_body_param import ConditionSetItemsRequestBodyParam
 from ..types.condition_set_item_delete_intent_response import ConditionSetItemDeleteIntentResponse
 from ..types.condition_set_item_mutate_intent_response import ConditionSetItemMutateIntentResponse
+from ..types.condition_set_item_update_intent_response import ConditionSetItemUpdateIntentResponse
 from ..types.ethereum_send_calls_rpc_input_params_param import EthereumSendCallsRpcInputParamsParam
 from ..types.solana_sign_message_rpc_input_params_param import SolanaSignMessageRpcInputParamsParam
 from ..types.spark_transfer_tokens_rpc_input_params_param import SparkTransferTokensRpcInputParamsParam
@@ -2139,6 +2141,69 @@ class IntentsResource(SyncAPIResource):
             cast_to=TransferIntentResponse,
         )
 
+    def update_condition_set_item(
+        self,
+        condition_set_item_id: str,
+        *,
+        condition_set_id: str,
+        name: Optional[str] | Omit = omit,
+        value: str | Omit = omit,
+        privy_request_expiry: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ConditionSetItemUpdateIntentResponse:
+        """
+        Create an intent to update the value or name of a condition set item in place.
+        The intent must be authorized by the condition set owner before it can be
+        executed.
+
+        Args:
+          name: New label for the item, unique within the condition set ignoring case, or `null`
+              to remove it.
+
+          value: New value for the item, which must not already exist in the condition set.
+
+          privy_request_expiry: Request expiry. Value is a Unix timestamp in milliseconds representing the
+              deadline by which the request must be processed.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not condition_set_id:
+            raise ValueError(f"Expected a non-empty value for `condition_set_id` but received {condition_set_id!r}")
+        if not condition_set_item_id:
+            raise ValueError(
+                f"Expected a non-empty value for `condition_set_item_id` but received {condition_set_item_id!r}"
+            )
+        extra_headers = {**strip_not_given({"privy-request-expiry": privy_request_expiry}), **(extra_headers or {})}
+        return self._patch(
+            path_template(
+                "/v1/intents/condition_sets/{condition_set_id}/condition_set_items/{condition_set_item_id}",
+                condition_set_id=condition_set_id,
+                condition_set_item_id=condition_set_item_id,
+            ),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "value": value,
+                },
+                intent_update_condition_set_item_params.IntentUpdateConditionSetItemParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ConditionSetItemUpdateIntentResponse,
+        )
+
     def update_condition_set_items(
         self,
         condition_set_id: str,
@@ -2411,9 +2476,8 @@ class IntentsResource(SyncAPIResource):
 
           display_name: A human-readable label for the wallet. Set to null to clear.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              once set.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -4481,6 +4545,69 @@ class AsyncIntentsResource(AsyncAPIResource):
             cast_to=TransferIntentResponse,
         )
 
+    async def update_condition_set_item(
+        self,
+        condition_set_item_id: str,
+        *,
+        condition_set_id: str,
+        name: Optional[str] | Omit = omit,
+        value: str | Omit = omit,
+        privy_request_expiry: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ConditionSetItemUpdateIntentResponse:
+        """
+        Create an intent to update the value or name of a condition set item in place.
+        The intent must be authorized by the condition set owner before it can be
+        executed.
+
+        Args:
+          name: New label for the item, unique within the condition set ignoring case, or `null`
+              to remove it.
+
+          value: New value for the item, which must not already exist in the condition set.
+
+          privy_request_expiry: Request expiry. Value is a Unix timestamp in milliseconds representing the
+              deadline by which the request must be processed.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not condition_set_id:
+            raise ValueError(f"Expected a non-empty value for `condition_set_id` but received {condition_set_id!r}")
+        if not condition_set_item_id:
+            raise ValueError(
+                f"Expected a non-empty value for `condition_set_item_id` but received {condition_set_item_id!r}"
+            )
+        extra_headers = {**strip_not_given({"privy-request-expiry": privy_request_expiry}), **(extra_headers or {})}
+        return await self._patch(
+            path_template(
+                "/v1/intents/condition_sets/{condition_set_id}/condition_set_items/{condition_set_item_id}",
+                condition_set_id=condition_set_id,
+                condition_set_item_id=condition_set_item_id,
+            ),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "value": value,
+                },
+                intent_update_condition_set_item_params.IntentUpdateConditionSetItemParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ConditionSetItemUpdateIntentResponse,
+        )
+
     async def update_condition_set_items(
         self,
         condition_set_id: str,
@@ -4753,9 +4880,8 @@ class AsyncIntentsResource(AsyncAPIResource):
 
           display_name: A human-readable label for the wallet. Set to null to clear.
 
-          external_id: A customer-provided identifier for mapping to external systems. URL-safe
-              characters only ([a-zA-Z0-9_-]), max 64 chars. Write-once: cannot be changed
-              once set.
+          external_id: A customer-provided identifier for mapping the wallet to an external system.
+              Write-once: cannot be changed once set.
 
           owner: The owner of the resource, specified as a Privy user ID, a P-256 public key, or
               null to remove the current owner.
@@ -4845,6 +4971,9 @@ class IntentsResourceWithRawResponse:
         self.transfer = to_raw_response_wrapper(
             intents.transfer,
         )
+        self.update_condition_set_item = to_raw_response_wrapper(
+            intents.update_condition_set_item,
+        )
         self.update_condition_set_items = to_raw_response_wrapper(
             intents.update_condition_set_items,
         )
@@ -4907,6 +5036,9 @@ class AsyncIntentsResourceWithRawResponse:
         )
         self.transfer = async_to_raw_response_wrapper(
             intents.transfer,
+        )
+        self.update_condition_set_item = async_to_raw_response_wrapper(
+            intents.update_condition_set_item,
         )
         self.update_condition_set_items = async_to_raw_response_wrapper(
             intents.update_condition_set_items,
@@ -4971,6 +5103,9 @@ class IntentsResourceWithStreamingResponse:
         self.transfer = to_streamed_response_wrapper(
             intents.transfer,
         )
+        self.update_condition_set_item = to_streamed_response_wrapper(
+            intents.update_condition_set_item,
+        )
         self.update_condition_set_items = to_streamed_response_wrapper(
             intents.update_condition_set_items,
         )
@@ -5033,6 +5168,9 @@ class AsyncIntentsResourceWithStreamingResponse:
         )
         self.transfer = async_to_streamed_response_wrapper(
             intents.transfer,
+        )
+        self.update_condition_set_item = async_to_streamed_response_wrapper(
+            intents.update_condition_set_item,
         )
         self.update_condition_set_items = async_to_streamed_response_wrapper(
             intents.update_condition_set_items,

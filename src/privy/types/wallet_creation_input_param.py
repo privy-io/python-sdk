@@ -31,10 +31,9 @@ class WalletCreationInputParam(TypedDict, total=False):
     """
 
     external_id: str
-    """A customer-provided identifier for mapping to external systems.
+    """A customer-provided identifier for mapping the wallet to an external system.
 
-    Write-once, set only at creation. Must be alphanumeric, hyphens, or underscores,
-    max 64 characters.
+    Write-once: cannot be changed once set.
     """
 
     policy_ids: SequenceNotStr[PolicyID]
