@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.12.0](https://github.com/privy-io/python-sdk-private/compare/v0.11.0...v0.12.0) (2026-12-04)
+
+
+### Features
+
+* **api:** api update ([c928bbb](https://github.com/privy-io/python-sdk-private/commit/c928bbbb693e79066ae1fbee1648069fbd74f753))
+* **api:** api update ([00d6a43](https://github.com/privy-io/python-sdk-private/commit/00d6a437672a100f97d4435f5e0f8d9557ae8459))
+* **api:** api update ([a80e586](https://github.com/privy-io/python-sdk-private/commit/a80e58612202fa178a28bf5f9ab5f172f0f12f75))
+* **api:** api update ([18e2622](https://github.com/privy-io/python-sdk-private/commit/18e2622cdf2bc0f069bd7ce1a1a1ac8151b4ed84))
+* **api:** api update ([d4f7036](https://github.com/privy-io/python-sdk-private/commit/d4f7036354e80ad8bccf0ca5b1e1c590bbe02b1e))
+* **api:** api update ([bb511e0](https://github.com/privy-io/python-sdk-private/commit/bb511e03f834b348e43691c52b68cfffaf43eb2b))
+
+
+### Bug Fixes
+
+* **intents:** wrap update_condition_set_item with request expiry ([#107](https://github.com/privy-io/python-sdk-private/issues/107)) ([4ff8593](https://github.com/privy-io/python-sdk-private/commit/4ff85931cd822bccbdcffabc635bf7484b14854a))
+
+
+### Chores
+
+* **ci:** remove stainless-sdks repo logic ([#106](https://github.com/privy-io/python-sdk-private/issues/106)) ([caafd94](https://github.com/privy-io/python-sdk-private/commit/caafd94678fd7097ba52504acd034ca553e42233))
+
 ## [0.11.0](https://github.com/privy-io/python-sdk-private/compare/v0.10.0...v0.11.0) (2026-11-20)
 
 
