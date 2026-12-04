@@ -132,6 +132,12 @@ def test_all_intent_mutations_apply_the_intent_expiry() -> None:
             "update_key_quorum",
             lambda: service.update_key_quorum("key-quorum-id", intent_update_key_quorum_params=any_params),
         ),
+        (
+            "update_condition_set_item",
+            lambda: service.update_condition_set_item(
+                "condition-set-item-id", condition_set_id="condition-set-id", value="new-value"
+            ),
+        ),
     ]
 
     try:
@@ -140,5 +146,26 @@ def test_all_intent_mutations_apply_the_intent_expiry() -> None:
                 with patch.object(IntentsResource, method_name, return_value=object()) as method_mock:
                     operation()
                     assert method_mock.call_args.kwargs["privy_request_expiry"] == str(NOW_MS + 5678)
+    finally:
+        client.close()
+
+
+def test_update_condition_set_item_forwards_fields_and_per_call_expiry() -> None:
+    client = make_client()
+    try:
+        with patch.object(IntentsResource, "update_condition_set_item", return_value=object()) as method_mock:
+            client.intents.update_condition_set_item(
+                "condition-set-item-id",
+                condition_set_id="condition-set-id",
+                name=None,
+                privy_request_expiry="4321",
+            )
+
+        assert method_mock.call_args.args == ("condition-set-item-id",)
+        kwargs = method_mock.call_args.kwargs
+        assert kwargs["condition_set_id"] == "condition-set-id"
+        assert kwargs["name"] is None
+        assert kwargs["value"] is omit
+        assert kwargs["privy_request_expiry"] == "4321"
     finally:
         client.close()

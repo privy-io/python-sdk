@@ -8,7 +8,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Callable, cast
+from typing import Any, Callable, Optional, cast
 
 import httpx
 
@@ -42,6 +42,7 @@ from ..types.condition_set_delete_intent_response import ConditionSetDeleteInten
 from ..types.condition_set_items_request_body_param import ConditionSetItemsRequestBodyParam
 from ..types.condition_set_item_delete_intent_response import ConditionSetItemDeleteIntentResponse
 from ..types.condition_set_item_mutate_intent_response import ConditionSetItemMutateIntentResponse
+from ..types.condition_set_item_update_intent_response import ConditionSetItemUpdateIntentResponse
 
 __all__ = ["PrivyIntentsService"]
 
@@ -355,6 +356,39 @@ class PrivyIntentsService(IntentsResource):
         return super().update_condition_set_items(
             condition_set_id,
             condition_set_items_request_body=condition_set_items_request_body,
+            privy_request_expiry=expiry_header,
+            extra_headers=_merge_headers(signature_headers, extra_headers),
+            timeout=timeout,
+        )
+
+    def update_condition_set_item(
+        self,
+        condition_set_item_id: str,
+        *,
+        condition_set_id: str,
+        name: Optional[str] | Omit = omit,
+        value: str | Omit = omit,
+        privy_request_expiry: str | Omit = omit,
+        request_options: PrivyRequestOptions | None = None,
+        extra_headers: Headers | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ConditionSetItemUpdateIntentResponse:
+        # `name=None` is meaningful (it clears the label), so only omitted fields are dropped.
+        body: dict[str, object] = {
+            key: field for key, field in (("name", name), ("value", value)) if not isinstance(field, Omit)
+        }
+        expiry_header, signature_headers = self._prepare_request(
+            method="PATCH",
+            path=f"/v1/intents/condition_sets/{condition_set_id}/condition_set_items/{condition_set_item_id}",
+            body=body,
+            request_options=request_options,
+            privy_request_expiry=privy_request_expiry,
+        )
+        return super().update_condition_set_item(
+            condition_set_item_id,
+            condition_set_id=condition_set_id,
+            name=name,
+            value=value,
             privy_request_expiry=expiry_header,
             extra_headers=_merge_headers(signature_headers, extra_headers),
             timeout=timeout,
