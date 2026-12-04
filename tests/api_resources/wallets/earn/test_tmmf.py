@@ -10,6 +10,7 @@ import pytest
 from privy import PrivyAPI, AsyncPrivyAPI
 from tests.utils import assert_matches_type
 from privy.types.wallets import (
+    TmmfFundResponse,
     TmmfWalletResponse,
     TmmfPositionResponse,
     TmmfDepositActionResponse,
@@ -182,6 +183,58 @@ class TestTmmf:
                 order_type="primary",
                 shares="1000.000000",
                 withdraw_asset="USDC",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_fund_details(self, client: PrivyAPI) -> None:
+        tmmf = client.wallets.earn.tmmf.fund_details(
+            fund="WTGXX",
+        )
+        assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_fund_details_with_all_params(self, client: PrivyAPI) -> None:
+        tmmf = client.wallets.earn.tmmf.fund_details(
+            fund="WTGXX",
+            chain="ethereum_sepolia",
+            environment="production",
+        )
+        assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_fund_details(self, client: PrivyAPI) -> None:
+        response = client.wallets.earn.tmmf.with_raw_response.fund_details(
+            fund="WTGXX",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        tmmf = response.parse()
+        assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_fund_details(self, client: PrivyAPI) -> None:
+        with client.wallets.earn.tmmf.with_streaming_response.fund_details(
+            fund="WTGXX",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            tmmf = response.parse()
+            assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_fund_details(self, client: PrivyAPI) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `fund` but received ''"):
+            client.wallets.earn.tmmf.with_raw_response.fund_details(
+                fund="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -467,6 +520,58 @@ class TestAsyncTmmf:
                 order_type="primary",
                 shares="1000.000000",
                 withdraw_asset="USDC",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_fund_details(self, async_client: AsyncPrivyAPI) -> None:
+        tmmf = await async_client.wallets.earn.tmmf.fund_details(
+            fund="WTGXX",
+        )
+        assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_fund_details_with_all_params(self, async_client: AsyncPrivyAPI) -> None:
+        tmmf = await async_client.wallets.earn.tmmf.fund_details(
+            fund="WTGXX",
+            chain="ethereum_sepolia",
+            environment="production",
+        )
+        assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_fund_details(self, async_client: AsyncPrivyAPI) -> None:
+        response = await async_client.wallets.earn.tmmf.with_raw_response.fund_details(
+            fund="WTGXX",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        tmmf = await response.parse()
+        assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_fund_details(self, async_client: AsyncPrivyAPI) -> None:
+        async with async_client.wallets.earn.tmmf.with_streaming_response.fund_details(
+            fund="WTGXX",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            tmmf = await response.parse()
+            assert_matches_type(TmmfFundResponse, tmmf, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_fund_details(self, async_client: AsyncPrivyAPI) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `fund` but received ''"):
+            await async_client.wallets.earn.tmmf.with_raw_response.fund_details(
+                fund="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

@@ -21,6 +21,7 @@ from ....types.wallets.earn import (
     tmmf_deposit_params,
     tmmf_register_params,
     tmmf_withdraw_params,
+    tmmf_fund_details_params,
     tmmf_list_positions_params,
 )
 from ....types.kyx_environment import KyxEnvironment
@@ -29,6 +30,7 @@ from ....types.wallets.tmmf_chain import TmmfChain
 from ....types.wallet_action_nonce import WalletActionNonce
 from ....types.wallets.tmmf_currency import TmmfCurrency
 from ....types.wallets.tmmf_order_type import TmmfOrderType
+from ....types.wallets.tmmf_fund_response import TmmfFundResponse
 from ....types.wallets.tmmf_decimal_amount import TmmfDecimalAmount
 from ....types.wallets.tmmf_provider_param import TmmfProviderParam
 from ....types.wallets.tmmf_wallet_response import TmmfWalletResponse
@@ -255,6 +257,58 @@ class TmmfResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=TmmfWithdrawActionResponse,
+        )
+
+    def fund_details(
+        self,
+        fund: TmmfFund,
+        *,
+        chain: TmmfChain | Omit = omit,
+        environment: KyxEnvironment | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TmmfFundResponse:
+        """
+        Returns a fund's latest NAV, 7-day yields, expense ratios, and minimum order.
+        With `chain`, it also returns the provider's trade terms and the fund's assets.
+
+        Args:
+          fund: Fund ticker, e.g. "WTGXX". Case-insensitive.
+
+          chain: Chain to return the trade terms for. Without it, trade_terms is null.
+
+          environment: Provider environment. Defaults to sandbox.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not fund:
+            raise ValueError(f"Expected a non-empty value for `fund` but received {fund!r}")
+        return self._get(
+            path_template("/v1/earn/tmmf/funds/{fund}", fund=fund),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "chain": chain,
+                        "environment": environment,
+                    },
+                    tmmf_fund_details_params.TmmfFundDetailsParams,
+                ),
+            ),
+            cast_to=TmmfFundResponse,
         )
 
     def list_positions(
@@ -597,6 +651,58 @@ class AsyncTmmfResource(AsyncAPIResource):
             cast_to=TmmfWithdrawActionResponse,
         )
 
+    async def fund_details(
+        self,
+        fund: TmmfFund,
+        *,
+        chain: TmmfChain | Omit = omit,
+        environment: KyxEnvironment | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TmmfFundResponse:
+        """
+        Returns a fund's latest NAV, 7-day yields, expense ratios, and minimum order.
+        With `chain`, it also returns the provider's trade terms and the fund's assets.
+
+        Args:
+          fund: Fund ticker, e.g. "WTGXX". Case-insensitive.
+
+          chain: Chain to return the trade terms for. Without it, trade_terms is null.
+
+          environment: Provider environment. Defaults to sandbox.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not fund:
+            raise ValueError(f"Expected a non-empty value for `fund` but received {fund!r}")
+        return await self._get(
+            path_template("/v1/earn/tmmf/funds/{fund}", fund=fund),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "chain": chain,
+                        "environment": environment,
+                    },
+                    tmmf_fund_details_params.TmmfFundDetailsParams,
+                ),
+            ),
+            cast_to=TmmfFundResponse,
+        )
+
     async def list_positions(
         self,
         wallet_id: str,
@@ -729,6 +835,9 @@ class TmmfResourceWithRawResponse:
         self._withdraw = to_raw_response_wrapper(
             tmmf._withdraw,
         )
+        self.fund_details = to_raw_response_wrapper(
+            tmmf.fund_details,
+        )
         self.list_positions = to_raw_response_wrapper(
             tmmf.list_positions,
         )
@@ -746,6 +855,9 @@ class AsyncTmmfResourceWithRawResponse:
         )
         self._withdraw = async_to_raw_response_wrapper(
             tmmf._withdraw,
+        )
+        self.fund_details = async_to_raw_response_wrapper(
+            tmmf.fund_details,
         )
         self.list_positions = async_to_raw_response_wrapper(
             tmmf.list_positions,
@@ -765,6 +877,9 @@ class TmmfResourceWithStreamingResponse:
         self._withdraw = to_streamed_response_wrapper(
             tmmf._withdraw,
         )
+        self.fund_details = to_streamed_response_wrapper(
+            tmmf.fund_details,
+        )
         self.list_positions = to_streamed_response_wrapper(
             tmmf.list_positions,
         )
@@ -782,6 +897,9 @@ class AsyncTmmfResourceWithStreamingResponse:
         )
         self._withdraw = async_to_streamed_response_wrapper(
             tmmf._withdraw,
+        )
+        self.fund_details = async_to_streamed_response_wrapper(
+            tmmf.fund_details,
         )
         self.list_positions = async_to_streamed_response_wrapper(
             tmmf.list_positions,
